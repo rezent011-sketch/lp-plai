@@ -12,21 +12,27 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a href="#main" class="skip-link">本文へスキップ</a>
   <canvas id="particles" aria-hidden="true"></canvas>
   <header class="site-header">
     <a class="logo" href="#top" aria-label="AI OFFICE トップへ"><span>AI</span> OFFICE</a>
-    <nav aria-label="メインナビゲーション">
+    <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav" aria-label="メインナビゲーション">
       <a href="#result">実績</a><a href="#workflow">導入の流れ</a><a href="#output">成果物</a>
+      <a class="button button-small nav-cta" href="#contact">無料相談</a>
     </nav>
-    <a class="button button-small" href="#contact">無料相談</a>
+    <a class="button button-small header-cta" href="#contact">無料相談</a>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="top">
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-noise" aria-hidden="true"></div>
       <p class="eyebrow reveal">30 AI EMPLOYEES, ONE POWERFUL TEAM.</p>
       <h1 class="reveal">30人のAI社員を、<br>あなたの会社に。</h1>
-      <div class="rotator reveal" aria-live="polite">
+      <div class="rotator reveal" aria-hidden="true">
         <span class="rotator-prefix">あらゆる</span>
         <span class="rotator-window"><span id="rotating-keyword">経営サポート</span></span>
         <span>を加速する。</span>
@@ -37,7 +43,7 @@
         <a class="text-link" href="#result">実績を見る <span>↓</span></a>
       </div>
       <div class="orbit" aria-hidden="true"><span>30</span><small>AI CREW</small></div>
-      <div class="scroll-hint" aria-hidden="true">SCROLL <i></i></div>
+      <div class="scroll-hint" aria-hidden="true">SCROLL <span></span></div>
     </section>
 
     <section class="section" id="result">
@@ -57,14 +63,16 @@
         <div><p class="eyebrow">WORKFLOW / 02</p><h2>構想から運用まで、<br>6つのステップ。</h2></div>
         <p>会社固有の知識と目標を理解し、使うほど賢くなるAIチームを段階的に構築します。</p>
       </div>
-      <ol class="workflow-list">
-        <li class="workflow-item reveal"><span>01</span><strong>PREP</strong><h3>目的を揃える</h3><p>課題・目標・優先順位をヒアリングし、AI化する業務範囲を定義します。</p></li>
-        <li class="workflow-item reveal"><span>02</span><strong>SHEET</strong><h3>知識を集める</h3><p>事業情報やルール、過去資料を整理し、チームの共通言語をつくります。</p></li>
-        <li class="workflow-item reveal"><span>03</span><strong>BUILD</strong><h3>AI社員を組む</h3><p>役割ごとにAI社員を設計し、連携するワークフローへ落とし込みます。</p></li>
-        <li class="workflow-item reveal"><span>04</span><strong>MEETING</strong><h3>一緒に試す</h3><p>実務で試運転し、アウトプットの精度や承認ポイントを調整します。</p></li>
-        <li class="workflow-item reveal"><span>05</span><strong>LAUNCH</strong><h3>実務で動かす</h3><p>制作・営業・運用へ展開。日々の業務で成果を生む状態にします。</p></li>
-        <li class="workflow-item reveal"><span>06</span><strong>SUPPORT</strong><h3>学び続ける</h3><p>結果をもとに改善し、新しい役割や業務へAIチームを拡張します。</p></li>
-      </ol>
+      <div class="workflow-timeline">
+        <ol class="workflow-list">
+          <li class="workflow-item reveal"><span>01</span><strong>PREP</strong><h3>目的を揃える</h3><p>課題・目標・優先順位をヒアリングし、AI化する業務範囲を定義します。</p></li>
+          <li class="workflow-item reveal"><span>02</span><strong>SHEET</strong><h3>知識を集める</h3><p>事業情報やルール、過去資料を整理し、チームの共通言語をつくります。</p></li>
+          <li class="workflow-item reveal"><span>03</span><strong>BUILD</strong><h3>AI社員を組む</h3><p>役割ごとにAI社員を設計し、連携するワークフローへ落とし込みます。</p></li>
+          <li class="workflow-item reveal"><span>04</span><strong>MEETING</strong><h3>一緒に試す</h3><p>実務で試運転し、アウトプットの精度や承認ポイントを調整します。</p></li>
+          <li class="workflow-item reveal"><span>05</span><strong>LAUNCH</strong><h3>実務で動かす</h3><p>制作・営業・運用へ展開。日々の業務で成果を生む状態にします。</p></li>
+          <li class="workflow-item reveal"><span>06</span><strong>SUPPORT</strong><h3>学び続ける</h3><p>結果をもとに改善し、新しい役割や業務へAIチームを拡張します。</p></li>
+        </ol>
+      </div>
     </section>
 
     <section class="section" id="output">
@@ -73,12 +81,12 @@
         <p>戦略や提案だけではなく、明日から使える成果物へ。6つの領域を横断して支援します。</p>
       </div>
       <div class="output-grid">
-        <article class="output-card reveal"><span>WEB / 01</span><div class="icon">↗</div><h3>LP・Webサイト</h3><p>企画・構成・コピー・実装まで、伝わって動かすWeb体験を制作。</p></article>
-        <article class="output-card reveal"><span>DECK / 02</span><div class="icon">▤</div><h3>スライド</h3><p>登壇、提案、社内共有。情報を整理し、ひと目で伝わる資料へ。</p></article>
-        <article class="output-card reveal"><span>SOCIAL / 03</span><div class="icon">◎</div><h3>SNS運用</h3><p>企画から投稿、分析まで。ブランドらしい発信を止めずに運用。</p></article>
-        <article class="output-card reveal"><span>SALES / 04</span><div class="icon">◇</div><h3>営業資料</h3><p>顧客課題と価値をつなぎ、商談を前へ進める提案ツールを制作。</p></article>
-        <article class="output-card reveal"><span>FINANCE / 05</span><div class="icon">¥</div><h3>経理サポート</h3><p>記録・分類・レポートを効率化し、数字を意思決定に活かす。</p></article>
-        <article class="output-card reveal"><span>MOVIE / 06</span><div class="icon">▶</div><h3>動画コンテンツ</h3><p>構成、台本、編集指示まで。知識やサービスを動画資産へ変換。</p></article>
+        <article class="output-card reveal"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop" alt="" loading="lazy"><span>WEB / 01</span><div class="icon">↗</div><h3>LP・Webサイト</h3><p>企画・構成・コピー・実装まで、伝わって動かすWeb体験を制作。</p></article>
+        <article class="output-card reveal"><img src="https://images.unsplash.com/photo-1542435503-956c469947f6?w=600&auto=format&fit=crop" alt="" loading="lazy"><span>DECK / 02</span><div class="icon">▤</div><h3>スライド</h3><p>登壇、提案、社内共用。情報を整理し、ひと目で伝わる資料へ。</p></article>
+        <article class="output-card reveal"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop" alt="" loading="lazy"><span>SOCIAL / 03</span><div class="icon">◎</div><h3>SNS運用</h3><p>企画から投稿、分析まで。ブランドらしい発信を止めずに運用。</p></article>
+        <article class="output-card reveal"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&auto=format&fit=crop" alt="" loading="lazy"><span>SALES / 04</span><div class="icon">◇</div><h3>営業資料</h3><p>顧客課題と価値をつなぎ、商談を前へ進める提案ツールを制作。</p></article>
+        <article class="output-card reveal"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&auto=format&fit=crop" alt="" loading="lazy"><span>FINANCE / 05</span><div class="icon">¥</div><h3>経理サポート</h3><p>記録・分類・レポートを効率化し、数字を意思決定に活かす。</p></article>
+        <article class="output-card reveal"><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=600&auto=format&fit=crop" alt="" loading="lazy"><span>MOVIE / 06</span><div class="icon">▶</div><h3>動画コンテンツ</h3><p>構成、台本、編集指示まで。知識やサービスを動画資産へ変換。</p></article>
       </div>
     </section>
 
